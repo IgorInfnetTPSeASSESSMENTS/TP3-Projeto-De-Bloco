@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes da solicitação</title>
+</head>
+<body>
+<h1 id="page-title">Detalhes da solicitação</h1>
+<p><strong>ID:</strong> <span id="request-id" th:text="${request.id()}"></span></p>
+<p><strong>Pet ID:</strong> <span id="request-petId" th:text="${request.petId()}"></span></p>
+<p><strong>Abrigo ID:</strong> <span id="request-shelterId" th:text="${request.shelterId()}"></span></p>
+<p><strong>Solicitante:</strong> <span id="request-applicantName" th:text="${request.applicantName().value()}"></span></p>
+<p><strong>Email:</strong> <span id="request-applicantEmail" th:text="${request.applicantEmail().value()}"></span></p>
+<p><strong>Telefone:</strong> <span id="request-applicantPhone" th:text="${request.applicantPhone().value()}"></span></p>
+<p><strong>Documento:</strong> <span id="request-applicantDocument" th:text="${request.applicantDocument().value()}"></span></p>
+<p><strong>Moradia:</strong> <span id="request-housingType" th:text="${request.housingType()}"></span></p>
+<p><strong>Possui outros pets:</strong> <span id="request-hasOtherPets" th:text="${request.hasOtherPets() ? 'Sim' : 'Não'}"></span></p>
+<p><strong>Motivo:</strong> <span id="request-reason" th:text="${request.reason().value()}"></span></p>
+<p><strong>Status:</strong> <span id="request-status" th:text="${request.status()}"></span></p>
+<p><strong>Análise:</strong> <span id="request-analysis" th:text="${request.eligibilityAnalysis()}"></span></p>
+<p><strong>Criada em:</strong> <span id="request-createdAt" th:text="${request.createdAt()}"></span></p>
+<p><strong>Atualizada em:</strong> <span id="request-updatedAt" th:text="${request.updatedAt()}"></span></p>
+<form th:action="@{/adoption-requests/{id}/retry-analysis(id=${request.id()})}" method="post">
+    <button id="retry-analysis" type="submit">Executar nova análise</button>
+</form>
+<a id="link-back-to-list" th:href="@{/adoption-requests}">Voltar</a>
+</body>
+</html>
